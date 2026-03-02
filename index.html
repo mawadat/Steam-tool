@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MMR Game Hub</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Background Elements -->
+    <div class="bg-shape bg-shape-1"></div>
+    <div class="bg-shape bg-shape-2"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar glass-effect">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-gamepad icon-primary"></i>
+                <span>MMR Game Hub</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link active" data-target="home">Home</a>
+                <a href="#" class="nav-link" data-target="tools">FPS Calculator</a>
+                <a href="#" class="nav-link" data-target="deals">Deals History</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-primary" id="theme-toggle">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content" id="app-content">
+        <!-- Content will be injected here by app.js -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="glass-effect">
+        <p>&copy; 2026 MMR Game Hub. All rights reserved.</p>
+    </footer>
+
+    <!-- Templates -->
+    <template id="tpl-home">
+        <section class="hero view active-view">
+            <div class="hero-content">
+                <h1 class="hero-title">Discover the Best Games <br><span class="text-gradient">Without Limits</span>
+                </h1>
+                <p class="hero-subtitle">Check specs, calculate FPS, and track the lowest prices across Steam and Play
+                    Store.</p>
+                <div class="search-bar glass-effect drop-shadow">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Search for a game (e.g. Cyberpunk 2077)..." id="search-input">
+                </div>
+            </div>
+        </section>
+
+        <section class="featured-games">
+            <h2 class="section-title">Trending Now</h2>
+            <div class="games-grid" id="featured-grid">
+                <!-- Game cards injected dynamically -->
+            </div>
+        </section>
+    </template>
+
+    <template id="tpl-game-card">
+        <div class="game-card glass-effect clickable-card">
+            <div class="card-image-wrapper">
+                <img src="" alt="Game Image" class="game-img">
+                <div class="platform-badges"></div>
+            </div>
+            <div class="card-content">
+                <h3 class="game-title"></h3>
+                <div class="quick-stats">
+                    <span class="stat genre-badge"></span>
+                    <span class="stat rating-badge"><i class="fa-solid fa-star text-warning"></i> <span
+                            class="rating-val"></span></span>
+                </div>
+                <button class="btn btn-outline btn-full view-details-btn">View Details</button>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-tools">
+        <section class="tools-section view active-view fade-in">
+            <h2 class="section-title text-center">Hardware FPS Calculator</h2>
+            <p class="section-subtitle text-center">Build your PC specs to estimate your average FPS.</p>
+
+            <div class="calculator-container glass-effect">
+                <form id="fps-form" class="fps-form">
+                    <div class="form-group">
+                        <label for="calc-game">Select Game</label>
+                        <select id="calc-game" class="glass-input">
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="calc-resolution">Target Resolution</label>
+                        <select id="calc-resolution" class="glass-input">
+                            <option value="1080">1080p (FHD)</option>
+                            <option value="1440">1440p (QHD)</option>
+                            <option value="2160">4K (UHD)</option>
+                        </select>
+                    </div>
+
+                    <h3 class="mt-4 mb-2 text-center" style="font-size: 1.2rem; color: var(--clr-primary);">Hardware
+                        Specifications</h3>
+
+                    <div class="form-group">
+                        <label for="calc-cpu">Processor (CPU)</label>
+                        <select id="calc-cpu" class="glass-input">
+                            <option value="low">Intel Core i3 / Ryzen 3 (Quad Core or Older)</option>
+                            <option value="mid">Intel Core i5 / Ryzen 5 (Current Gen Mid-Tier)</option>
+                            <option value="high">Intel Core i7 / Ryzen 7 (High-End)</option>
+                            <option value="ultra">Intel Core i9 / Ryzen 9 (Enthusiast)</option>
+                            <option value="custom">Custom CPU</option>
+                        </select>
+                    </div>
+                    <div id="custom-cpu-group" class="form-group" style="display: none;">
+                        <label>Your Custom CPU Specs</label>
+                        <input type="text" id="custom-cpu-name" class="glass-input"
+                            placeholder="e.g. Ryzen Threadripper" style="margin-bottom: 0.5rem;">
+                        <label
+                            style="font-size:0.85rem; color: var(--clr-text-muted); display: block; margin-bottom: 0.3rem;">CPU
+                            Performance
+                            Multiplier (Mid-Range = 1.0)</label>
+                        <input type="number" id="custom-cpu-multiplier" class="glass-input" step="0.1"
+                            placeholder="e.g. 2.0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="calc-gpu">Graphics Card (GPU)</label>
+                        <select id="calc-gpu" class="glass-input">
+                            <option value="low">Integrated Graphics / GTX 1650 / RX 6400</option>
+                            <option value="mid">RTX 3060 / RX 6600 / RTX 4060</option>
+                            <option value="high">RTX 3080 / RX 6800 XT / RTX 4070 Ti</option>
+                            <option value="ultra">RTX 4090 / RX 7900 XTX</option>
+                            <option value="custom">Custom GPU Config</option>
+                        </select>
+                    </div>
+                    <div id="custom-gpu-group" class="form-group" style="display: none;">
+                        <label>Your Custom GPU Specs</label>
+                        <input type="text" id="custom-gpu-name" class="glass-input" placeholder="e.g. RTX 3080 Ti"
+                            style="margin-bottom: 0.5rem;">
+                        <label
+                            style="font-size:0.85rem; color: var(--clr-text-muted); display: block; margin-bottom: 0.3rem;">GPU
+                            Performance
+                            Multiplier (Mid-Range = 1.0)</label>
+                        <input type="number" id="custom-gpu-multiplier" class="glass-input" step="0.1"
+                            placeholder="e.g. 2.5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="calc-ram">Memory (RAM)</label>
+                        <select id="calc-ram" class="glass-input">
+                            <option value="4">4 GB</option>
+                            <option value="8">8 GB</option>
+                            <option value="16" selected>16 GB</option>
+                            <option value="32">32 GB+</option>
+                            <option value="custom">Custom RAM (GB)</option>
+                        </select>
+                    </div>
+                    <div id="custom-ram-group" class="form-group" style="display: none;">
+                        <label>Custom RAM Size (GB)</label>
+                        <input type="number" id="custom-ram-val" class="glass-input" placeholder="e.g. 64">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="calc-storage">Storage Type</label>
+                        <select id="calc-storage" class="glass-input">
+                            <option value="hdd">HDD (Hard Drive)</option>
+                            <option value="sata" selected>SATA SSD</option>
+                            <option value="nvme">NVMe M.2 SSD</option>
+                            <option value="custom">Custom Storage Mult.</option>
+                        </select>
+                    </div>
+                    <div id="custom-storage-group" class="form-group" style="display: none;">
+                        <label>Storage Multiplier Factor (SSD = 1.0)</label>
+                        <input type="number" id="custom-storage-val" class="glass-input" step="0.1"
+                            placeholder="e.g. 1.2">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="calc-preset">In-Game Graphics Quality</label>
+                        <select id="calc-preset" class="glass-input">
+                            <option value="low">Low Settings</option>
+                            <option value="medium">Medium Settings</option>
+                            <option value="high">High Settings</option>
+                            <option value="ultra">Ultra Settings</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full calc-btn mt-4">Calculate Estimated
+                        FPS</button>
+                </form>
+
+                <div class="calc-result glass-effect hidden" id="calc-result-box">
+                    <h3>Estimated Performance</h3>
+                    <div class="fps-display">
+                        <span class="fps-number" id="fps-val">--</span>
+                        <span class="fps-label">FPS</span>
+                    </div>
+                    <p id="fps-feedback" class="fps-feedback"></p>
+                    <div class="bottleneck-warn text-warning mt-2" id="bottleneck-warn" style="font-size: 0.85rem;">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="tpl-deals">
+        <section class="deals-section view active-view fade-in">
+            <h2 class="section-title text-center">Game Deal Tracker</h2>
+            <p class="section-subtitle text-center">Monitor price drops on Steam and Google Play Store.</p>
+
+            <div class="deals-container">
+                <div class="deals-filter">
+                    <button class="btn btn-primary active" id="filter-all">All</button>
+                    <button class="btn btn-outline" id="filter-steam"><i class="fa-brands fa-steam"></i> Steam</button>
+                    <button class="btn btn-outline" id="filter-play"><i class="fa-brands fa-google-play"></i> Play
+                        Store</button>
+                </div>
+
+                <div class="deals-list glass-effect" id="deals-list-container">
+                    <!-- Deal items injected here -->
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="tpl-deal-item">
+        <div class="deal-item border-bottom">
+            <div class="deal-info">
+                <h4 class="deal-title"></h4>
+                <div class="deal-platform"></div>
+            </div>
+            <div class="deal-price">
+                <div class="price-discount-badge"></div>
+                <div class="price-container">
+                    <span class="price-old"></span>
+                    <span class="price-new text-gradient"></span>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-game-detail">
+        <section class="game-detail-view view active-view fade-in">
+            <button class="btn btn-outline back-btn" id="btn-back"><i class="fa-solid fa-arrow-left"></i> Back</button>
+            <div class="detail-header glass-effect mt-4">
+                <img src="" alt="Cover" class="detail-cover" id="detail-img">
+                <div class="detail-info">
+                    <h1 class="detail-title" id="detail-title"></h1>
+                    <div class="detail-tags" id="detail-tags"></div>
+                    <p class="detail-desc" id="detail-desc"></p>
+                </div>
+            </div>
+
+            <div class="req-section mt-4">
+                <h2 class="section-title">System Requirements</h2>
+                <div class="req-grid">
+                    <div class="req-card glass-effect">
+                        <h3 class="req-title"><i class="fa-solid fa-desktop text-primary"></i> Minimum</h3>
+                        <ul class="req-list" id="req-min"></ul>
+                    </div>
+                    <div class="req-card glass-effect highlight-border">
+                        <h3 class="req-title"><i class="fa-solid fa-bolt text-warning"></i> Recommended</h3>
+                        <ul class="req-list" id="req-rec"></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
